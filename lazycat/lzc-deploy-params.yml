@@ -1,0 +1,28 @@
+params:
+  - id: LOGIN_PASSWORD
+    type: password
+    name: "登录密码"
+    description: "Web 管理界面登录密码（首次启动后会自动哈希存储）。建议至少 8 位。"
+    default_value: "admin123"
+    optional: false
+
+  - id: ALLOW_LOGIN_PASSWORD_CHANGE
+    type: string
+    name: "允许在 UI 修改密码"
+    description: "true / false。设为 false 后只能通过重装/部署参数改密码。"
+    default_value: "true"
+    optional: true
+
+  - id: GPTMAIL_BASE_URL
+    type: string
+    name: "GPTMail 基础 URL"
+    description: "临时邮箱服务地址。默认即可。"
+    default_value: "https://mail.chatgpt.org.uk"
+    optional: true
+
+  - id: GPTMAIL_API_KEY
+    type: string
+    name: "GPTMail API Key"
+    description: "可选。默认 gpt-test 即可，自有部署可换。"
+    default_value: "gpt-test"
+    optional: true

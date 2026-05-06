@@ -1,0 +1,13 @@
+*.lpk
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+
+# Rendered from *.template.yml by lazycat-ci/scripts/build-lpk.sh
+lazycat/package.yml
+lazycat/lzc-manifest.yml
+
+# Personal/local notes
+.claude.local.md

@@ -1,0 +1,74 @@
+package: cloud.lazycat.app.outlook-email-plus
+version: ${VERSION}
+name: Outlook Email Plus
+description: Outlook 邮箱注册池 / 临时邮箱管理（自托管）
+author: ZeroPointSix
+license: Apache-2.0
+homepage: https://github.com/microlazy-apps/lazy-outlookEmailPlus
+locales:
+  zh-CN:
+    name: Outlook Email Plus
+    description: 自托管 Outlook 邮箱注册池 —— 收件箱管理、验证码自动提取、Token 工具
+    usage: |
+      ## 关于 Outlook Email Plus
+
+      Outlook Email Plus 是一个面向「注册」场景的邮箱管理工具：
+
+      - **批量管理 Outlook 邮箱账号**：导入、登录、查询、刷新 token
+      - **验证码自动提取**：网站注册时自动抓取邮件里的验证码
+      - **临时邮箱（GPTMail）集成**：一键申请一次性收件地址
+      - **Token 工具**：刷新 / 验证 Outlook OAuth Token
+      - **后台调度器**：定时心跳 / token 刷新，避免账号失效
+
+      ## 配置
+
+      安装时填一次：
+
+      - **登录密码**（默认 `admin123`，建议改）
+      - 其他参数（GPTMail / 是否允许 UI 改密码）通常用默认值
+
+      ## 使用
+
+      装好后访问 `https://outlook-email-plus.{你的微服域名}`，用配置的密码登录。
+
+      首页是「仪表盘」，左侧菜单有：邮箱列表、注册池、Token 工具、系统设置。
+
+      ## 数据持久化
+
+      - `/lzcapp/var/persist/`  — SQLite 数据库（邮箱账号、token、加密敏感字段）
+      - `/lzcapp/var/runtime/`  — 运行时缓存
+      - `/lzcapp/var/plugins/`  — 用户插件
+  en:
+    name: Outlook Email Plus
+    description: Self-hosted Outlook email account pool with automated verification-code extraction
+    usage: |
+      ## About Outlook Email Plus
+
+      A management tool for Outlook email pools, designed for sign-up
+      scenarios:
+
+      - **Bulk-manage Outlook accounts**: import, login, query, refresh token
+      - **Auto-extract verification codes** from incoming mail
+      - **Temp mailbox (GPTMail) integration** for one-shot addresses
+      - **Token utilities** to refresh / validate Outlook OAuth tokens
+      - **Background scheduler** for heartbeat / token refresh
+
+      ## Configuration
+
+      One install-time input:
+      - **Login password** (default `admin123`, please change it)
+
+      Other params (GPTMail base URL / API key, in-UI password change
+      flag) usually keep their defaults.
+
+      ## Usage
+
+      Open `https://outlook-email-plus.{your-box-domain}`, log in with
+      the password you set. Left sidebar: mailbox list, registration
+      pool, token tools, system settings.
+
+      ## Persistent storage
+
+      - `/lzcapp/var/persist/`  — SQLite DB (accounts, tokens, encrypted secrets)
+      - `/lzcapp/var/runtime/`  — runtime cache
+      - `/lzcapp/var/plugins/`  — user plugins

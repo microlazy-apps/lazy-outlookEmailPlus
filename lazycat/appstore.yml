@@ -1,0 +1,47 @@
+source: https://github.com/ZeroPointSix/outlookEmailPlus
+source_author: ZeroPointSix
+is_original: false
+keywords: outlook,email,oauth,token,verification-code,registration-pool,flask
+support_pc: true
+support_mobile: false
+
+screenshots:
+  pc:
+    - lazycat/screenshots/01-dashboard.png
+    - lazycat/screenshots/02-mailbox.png
+    - lazycat/screenshots/03-settings.png
+  mobile: []
+
+description:
+  zh-CN: |
+    Outlook Email Plus 是一款专为「批量注册」场景设计的 Outlook 邮箱
+    管理工具：批量导入账号、自动提取验证码、刷新 OAuth Token、
+    集成临时邮箱（GPTMail）。
+
+    特性
+    - 批量管理 Outlook 邮箱账号
+    - 自动提取邮件中的验证码（适配主流注册站）
+    - OAuth Token 刷新与验证
+    - 后台调度器自动心跳 / 续期
+    - 临时邮箱集成（一次性收件）
+    - 加密存储敏感字段
+    - 插件系统支持自定义解析器
+
+    上游项目: https://github.com/ZeroPointSix/outlookEmailPlus
+    本仓库（懒猫包装）: https://github.com/microlazy-apps/lazy-outlookEmailPlus
+  en: |
+    Outlook Email Plus is a self-hosted Outlook mailbox manager designed
+    for sign-up workflows: bulk-import accounts, auto-extract verification
+    codes, refresh OAuth tokens, and integrate temp-mailbox services.
+
+    Features
+    - Bulk Outlook account management
+    - Automated verification-code extraction
+    - OAuth token refresh & validation
+    - Background scheduler for heartbeat / refresh
+    - Temp-mailbox (GPTMail) integration
+    - Encrypted storage for sensitive fields
+    - Plugin system for custom parsers
+
+    Upstream: https://github.com/ZeroPointSix/outlookEmailPlus
+    This wrapper: https://github.com/microlazy-apps/lazy-outlookEmailPlus

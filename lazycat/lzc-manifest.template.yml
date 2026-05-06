@@ -1,0 +1,53 @@
+application:
+  subdomain: outlook-email-plus
+  upstreams:
+    - location: /
+      backend: http://main:5000
+  public_path:
+    - /
+  health_check:
+    test_url: http://main:5000/healthz
+    timeout: 10s
+    start_period: 30s
+
+services:
+  main:
+    image: ${LAZYCAT_IMAGE}
+    environment:
+      - TZ=Asia/Shanghai
+
+      # Flask
+      - SECRET_KEY={{stable_secret "SECRET_KEY"}}
+      - FLASK_ENV=production
+      - HOST=0.0.0.0
+      - PORT=5000
+
+      # Login
+      - LOGIN_PASSWORD={{.U.LOGIN_PASSWORD}}
+      - ALLOW_LOGIN_PASSWORD_CHANGE={{.U.ALLOW_LOGIN_PASSWORD_CHANGE}}
+
+      # Scheduler (background refresh / heartbeat)
+      - SCHEDULER_AUTOSTART=true
+
+      # Persisted DB lives in /app/data (mounted below)
+      - DATABASE_PATH=data/outlook_accounts.db
+
+      # GPTMail temp-mailbox integration
+      - GPTMAIL_BASE_URL={{.U.GPTMAIL_BASE_URL}}
+      - GPTMAIL_API_KEY={{.U.GPTMAIL_API_KEY}}
+
+      # Watchtower one-click update integration is disabled in lazycat
+      # (lazycat handles app upgrades). Provide a stable token so the in-app
+      # "更新" button doesn't blow up env-var validation.
+      - WATCHTOWER_HTTP_API_TOKEN={{stable_secret "WATCHTOWER_HTTP_API_TOKEN"}}
+      - DOCKER_SELF_UPDATE_ALLOW=false
+    binds:
+      - /lzcapp/var/persist:/app/data
+      - /lzcapp/var/runtime:/app/.runtime
+      - /lzcapp/var/plugins:/app/plugins
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:5000/healthz', timeout=4).read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
