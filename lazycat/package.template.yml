@@ -5,6 +5,11 @@ description: Outlook 邮箱注册池 / 临时邮箱管理（自托管）
 author: ZeroPointSix
 license: Apache-2.0
 homepage: https://github.com/microlazy-apps/lazy-outlookEmailPlus
+
+unsupported_platforms:
+  - ios
+  - android
+
 locales:
   zh-CN:
     name: Outlook Email Plus
