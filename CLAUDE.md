@@ -6,6 +6,15 @@ Upstream is vendored as a git subtree at `vendor/outlookEmailPlus/`.
 Build/publish/bootstrap logic lives in
 [microlazy-apps/lazycat-ci](https://github.com/microlazy-apps/lazycat-ci).
 
+## Lazycat appstore identifiers
+
+- **package id**: `cloud.lazycat.app.outlook-email-plus`
+- **app_id**: `5332` (recorded 2026-05-08)
+- **subdomain**: `outlook-email-plus` → `https://outlook-email-plus.<box-domain>`
+- **bootstrap workflow**: when re-running `bootstrap-app.yml` to
+  resubmit a fix, pass `app_id=5332` so the workflow skips
+  `/app/create` (which would 500 on duplicate package).
+
 ## Layout
 
 ```
